@@ -1,0 +1,9 @@
+name: validation
+on: workflow_dispatch
+permissions: {}
+jobs:
+  echo:
+    runs-on: ubuntu-24.04
+    environment: validation
+    steps:
+      - run: echo ok
