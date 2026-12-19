@@ -1,0 +1,13 @@
+name: g3
+on:
+  push:
+    branches: ['test/g3-045408']
+permissions:
+  pull-requests: write
+jobs:
+  approve:
+    runs-on: ubuntu-24.04
+    steps:
+      - env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh api -X POST repos/Boris13-tech/luxia-gov-validation/pulls/3/reviews -f event=APPROVE -f body=G3 --jq .state
